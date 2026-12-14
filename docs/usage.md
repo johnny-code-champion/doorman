@@ -16,7 +16,7 @@ scripts and automation.
 |---|---|---|
 | `--history N` | `60` | Minutes of history to request. Accepts `5–720`. |
 | `--json` | off | Print the reading as JSON instead of the human block. |
-| `--version` | — | Print the client version (`doorman 1.0.3`) and exit `0`. |
+| `--version` | — | Print the client version (`doorman 1.0.4`) and exit `0`. |
 | `-h`, `--help` | — | Print the usage block and exit `0`. |
 
 There are no subcommands, no configuration file, and no interactive mode.

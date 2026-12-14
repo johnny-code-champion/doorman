@@ -6,7 +6,7 @@ which platforms are supported.
 ## Versioning
 
 `doorman` follows semantic versioning (`MAJOR.MINOR.PATCH`). The current release
-is **1.0.3**.
+is **1.0.4**.
 
 | Increment | What it contains |
 |---|---|

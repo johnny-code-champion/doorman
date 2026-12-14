@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| `1.0.x` (current: `1.0.3`) | Yes |
+| `1.0.x` (current: `1.0.4`) | Yes |
 | `< 1.0` | No |
 
 ## Reporting a vulnerability
@@ -39,7 +39,7 @@ Homebrew verifies archive SHA-256 digests automatically from the tap formula.
 [install.sh](install.sh) verifies the archive SHA-256 digest before unpacking
 the binary. Published checksums for the current release are listed in
 [docs/installation.md](docs/installation.md#verify-a-download) and
-[docs/releases/1.0.3.md](docs/releases/1.0.3.md).
+[docs/releases/1.0.4.md](docs/releases/1.0.4.md).
 
 If a downloaded archive fails checksum verification, delete the file and report
 the mismatch rather than running the binary.

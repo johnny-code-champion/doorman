@@ -7,6 +7,17 @@ project uses semantic versioning.
 
 - Nothing yet.
 
+## [1.0.4](https://github.com/johnny-code-champion/doorman/releases/tag/v1.0.4) — 2026-12-14
+
+A maintenance release. The CLI, JSON schema, flags, and exit codes are unchanged.
+See the [1.0.4 release notes](docs/releases/1.0.4.md) for archive checksums.
+
+### Changed
+
+- Documented why release binaries are garbled and symbol-stripped.
+- Updated the private signing module used to verify feed responses.
+- Rebuilt all four platform archives.
+
 ## [1.0.3](https://github.com/johnny-code-champion/doorman/releases/tag/v1.0.3) — 2026-12-14
 
 The first public release. See the [1.0.3 release notes](docs/releases/1.0.3.md)
