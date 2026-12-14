@@ -207,14 +207,15 @@ clients. See [compatibility](compatibility.md) for the complete policy.
 | `0` | Reading printed (or `--version` / `--help` ran). |
 | `1` | Request failed, response exceeded the response limit, response was not valid JSON, redirect was refused, or the feed returned a non-200 status. |
 
-Both successful output and error messages are written to **stdout**. **Stderr**
-is empty except the optional BEL from `watch --bell`. `doorman watch` keeps
-running after a fetch error; the exit codes above describe the default command.
+Successful output is written to **stdout**. The default command writes errors
+to stdout; `doorman watch` writes fetch errors and the optional BEL from
+`--bell` to **stderr**, and keeps running. The exit codes above describe the
+default command.
 
 ## Error strings
 
-Common stdout error values (the default command exits `1`; `watch` prints
-them and continues):
+Common error values (the default command writes them to stdout and exits `1`;
+`watch` writes them to stderr and continues):
 
 | Output | Cause |
 |---|---|

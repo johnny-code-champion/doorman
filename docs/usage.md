@@ -214,12 +214,12 @@ window digests, and offline mock testing, see [shell recipes](recipes.md).
 | `0` | A reading was printed (or `--version` / `--help` ran). |
 | `1` | The request failed, the feed returned a non-200 status, or the response could not be parsed. |
 
-`doorman watch` is the exception: fetch errors print and the loop keeps going
-until you interrupt it.
+`doorman watch` is the exception: fetch errors print to **stderr** and the loop
+keeps going until you interrupt it.
 
-Errors are printed to **stdout**, not stderr. This is deliberate: the tool has
-one output stream, and redirecting stdout to a file or pipe preserves the
-failure reason instead of producing an empty file.
+The default command prints errors to **stdout**, not stderr. This is deliberate:
+the tool has one output stream, and redirecting stdout to a file or pipe
+preserves the failure reason instead of producing an empty file.
 
 ```console
 $ doorman
@@ -228,8 +228,9 @@ $ echo $?
 1
 ```
 
-Stderr stays empty except the optional BEL from `watch --bell`. Separate
-success from failure with the exit code, not the stream.
+Stderr stays empty for the default command. `watch` uses stderr for fetch
+errors and the optional BEL from `--bell`. Separate success from failure with
+the exit code, not the stream.
 
 ## Network behavior
 
