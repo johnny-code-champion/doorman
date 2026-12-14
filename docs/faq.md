@@ -6,6 +6,11 @@ A terminal command that answers whether anyone is in the office. It prints
 occupancy, people estimate, last activity, relative noise, a short history
 sparkline, and the sensor timestamp.
 
+### Who makes `doorman`?
+
+Adam Bellevue, a backend engineer in London. It is a personal tool for his
+office.
+
 ### Is there an API?
 
 The hosted feed is single-tenant and not a general-purpose REST API. The

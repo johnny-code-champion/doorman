@@ -2,7 +2,7 @@
 
 Thanks for helping improve `doorman`. This repository contains the CLI source,
 documentation, and the shell installer. Release archives are published on the
-Releases page.
+Releases page. `doorman` is maintained by Adam Bellevue.
 
 ## What is welcome
 

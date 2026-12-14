@@ -6,7 +6,7 @@
 
 **Office occupancy from the terminal.**
 
-Built and used by me for my office in London.
+Built and used by me, Adam Bellevue, for my office in London.
 
 [![release](https://img.shields.io/github/v/release/johnny-code-champion/doorman?label=release)](https://github.com/johnny-code-champion/doorman/releases)
 [![platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey)](docs/installation.md)
@@ -394,6 +394,10 @@ and remains compatible with `1.x` clients.
 
 Current release: **1.0.4** ([release notes](docs/releases/1.0.4.md) ·
 [changelog](CHANGELOG.md)).
+
+## Author
+
+Built and maintained by Adam Bellevue.
 
 ## License
 

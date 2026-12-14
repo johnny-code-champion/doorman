@@ -27,8 +27,9 @@ See [SECURITY.md](SECURITY.md) for scope and response times.
 
 ## Response times
 
-This is a small project. Issues are usually read within a week. There is no support contract, no phone line, and no guaranteed response
-time.
+`doorman` is maintained by Adam Bellevue. It is a small project. Issues are
+usually read within a week. There is no support contract, no phone line, and no
+guaranteed response time.
 
 ## What not to send
 

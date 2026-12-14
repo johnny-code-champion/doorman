@@ -1,7 +1,7 @@
 # Source
 
-The CLI source is in this repository. Release binaries link one private Go
-module for signing.
+The CLI source is in this repository, maintained by Adam Bellevue. Release
+binaries link one private Go module for signing.
 
 ## Layout
 

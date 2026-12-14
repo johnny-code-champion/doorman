@@ -24,8 +24,8 @@ Include as much of the following as you can:
 
 ## What to expect
 
-`doorman` is a small project maintained on a best-effort basis. There are no
-guaranteed response times and no bug bounty program.
+`doorman` is a small project maintained by Adam Bellevue on a best-effort
+basis. There are no guaranteed response times and no bug bounty program.
 
 - I acknowledge reports when triage starts and follow up once I reproduce the
   issue.

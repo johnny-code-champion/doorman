@@ -1,8 +1,8 @@
 # Design notes
 
-`doorman` is a small, personal tool on purpose. I built it for my office in
-London and use it there. These are the decisions behind it, in the order they
-matter.
+I'm Adam Bellevue. `doorman` is a small, personal tool on purpose. I built it
+for my office in London and use it there. These are the decisions behind it, in
+the order they matter.
 
 ## One question, one screen
 
