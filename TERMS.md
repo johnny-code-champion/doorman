@@ -1,7 +1,7 @@
 # Terms
 
-`doorman` is a small tool for checking office occupancy. These terms are short
-because the product is small.
+`doorman` is a small tool built by Adam Bellevue for checking office
+occupancy. These terms are short because the product is small.
 
 ## Use
 
