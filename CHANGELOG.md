@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to `doorman`. The format follows Keep a Changelog and the
+project uses semantic versioning.
+
+## Unreleased
+
+- Nothing yet.
+
+## [1.0.3](https://github.com/johnny-code-champion/doorman/releases/tag/v1.0.3) — 2026-12-14
+
+The first public release. See the [1.0.3 release notes](docs/releases/1.0.3.md)
+for archive checksums.
+
+### Changed
+
+- HTTPS-only edge. Requests to port 80 receive a `301` redirect to HTTPS.
+- Stricter request validation before the feed reads the sensor.
+- Release archives omit extended attributes and local user metadata.
+- Release binaries are stripped Go builds for smaller archives.
+- The shell installer verifies the archive SHA-256 digest before extracting.
+
+### Fixed
+
+- The feed shuts down gracefully instead of dropping in-flight requests.
+- Homebrew formula points at the release archives in this repository.
