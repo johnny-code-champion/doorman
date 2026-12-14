@@ -1,0 +1,39 @@
+doorman license
+
+Copyright (c) 2026 Adam Bellevue.
+
+BINARY
+
+The doorman binary is free to install and use for personal or commercial
+purposes. You may copy and redistribute unmodified release archives obtained
+from the official release page
+(https://github.com/johnny-code-champion/doorman/releases), provided this
+license notice is included. You may not sell, rent, sublicense, or redistribute
+modified binaries without written permission.
+
+SOURCE CODE
+
+The Go source in this repository is provided for inspection and for building the
+client. You may read, compile, and modify it for personal or internal use. The
+private request-signing module is separate, proprietary, and licensed
+separately.
+
+DOCUMENTATION
+
+The documentation in this repository is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+THIRD-PARTY NOTICES
+
+Notices for bundled runtime components are listed in THIRD_PARTY_NOTICES.md.
+
+WARRANTY DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

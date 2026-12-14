@@ -1,0 +1,6 @@
+.DS_Store
+dist/
+*.tar.gz
+go.work
+go.work.sum
+/doorman
