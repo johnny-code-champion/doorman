@@ -17,7 +17,7 @@ improvement, or backward-compatible addition — not on a fixed calendar cadence
 ## Versioning and tags
 
 Releases use semantic versioning (`X.Y.Z`) and are tagged on GitHub as `vX.Y.Z`
-(for example, `v1.1.1`). See [compatibility](compatibility.md) for what each
+(for example, `v1.2.0`). See [compatibility](compatibility.md) for what each
 version increment means.
 
 ## Release archives
@@ -49,7 +49,7 @@ Every release updates four verification points with the same
 SHA-256 digests:
 
 1. **Release notes** — on GitHub Releases and in `docs/releases/<version>.md`
-   (current: [1.1.1](releases/1.1.1.md)).
+   (current: [1.2.0](releases/1.2.0.md)).
 2. **Installation guide** — the verification table in
    [installation](installation.md#verify-a-download).
 3. **Homebrew formula** — in `johnny-code-champion/tap`, verified automatically
@@ -88,7 +88,7 @@ The CLI and the hosted feed (`api.doorman.run`) are released independently.
 
 | Version | Status | Notes |
 |---|---|---|
-| `1.1.1` | Current release | See [1.1.1 release notes](releases/1.1.1.md). |
+| `1.2.0` | Current release | See [1.2.0 release notes](releases/1.2.0.md). |
 
 Supported release lines for security updates are listed in
 [SECURITY.md](../SECURITY.md).
@@ -101,6 +101,6 @@ Supported release lines for security updates are listed in
   contracts.
 - [Security model](security-model.md) — binary integrity and verification
   boundaries.
-- [1.1.1 release notes](releases/1.1.1.md) — notes and checksums for the
+- [1.2.0 release notes](releases/1.2.0.md) — notes and checksums for the
   current release.
 - [CHANGELOG.md](../CHANGELOG.md) — full change history.

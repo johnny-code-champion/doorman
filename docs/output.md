@@ -171,6 +171,25 @@ full RFC 3339 and compare with your clock.
 }
 ```
 
+## Format output
+
+`--format` prints one line per reading using a fixed token set:
+
+| Token | Output |
+|---|---|
+| `{{.Status}}` | `in` or `out` |
+| `{{.People}}` | Estimated headcount |
+| `{{.Noise}}` | Noise score, `0–100` |
+| `{{.LastActivity}}` | Feed's humanized last-activity string |
+| `{{.Updated}}` | Sensor timestamp as local `HH:MM` |
+| `{{.Timestamp}}` | Raw RFC 3339 sensor timestamp |
+| `{{.Window}}` | History label, such as `last hour` |
+| `{{.History}}` | Sparkline or empty-state text |
+
+Literal text is preserved. `--format` and `--json` are mutually exclusive.
+An unknown token prints `format: unknown field {{.Name}}` and exits `1`.
+`--history` changes `{{.Window}}` and `{{.History}}`.
+
 ## Watch output
 
 `doorman watch` prints an initial reading, then one result per poll:
@@ -179,6 +198,7 @@ full RFC 3339 and compare with your clock.
   between blocks.
 - **`--json`:** one compact JSON object per line (NDJSON), with no blank lines.
   The fields and types are the same as the one-shot JSON object.
+- **`--format`:** one templated line per reading, with no blank separator.
 - **`--changes-only`:** after the initial reading, print only when `occupancy`
   or `people` changes. Noise, history, and `updated` changes alone are
   suppressed.
@@ -195,6 +215,7 @@ Within `1.x`:
 - New fields may be added; parsers must ignore unknown keys.
 - Display strings (`last_activity`) may gain new shapes; treat unknown values as
   display text.
+- `--format` token names and meanings stay stable; literal text is preserved.
 - The human block may change for readability. Do not scrape it; use `--json`.
 
 The feed is versioned separately and remains backward compatible with `1.x`
@@ -205,7 +226,7 @@ clients. See [compatibility](compatibility.md) for the complete policy.
 | Code | Meaning |
 |---|---|
 | `0` | Reading printed (or `--version` / `--help` ran). |
-| `1` | Request failed, response exceeded the response limit, response was not valid JSON, redirect was refused, or the feed returned a non-200 status. |
+| `1` | Request failed, response exceeded the response limit, response was not valid JSON, redirect was refused, the feed returned a non-200 status, or `--format` used an unknown token. |
 
 Successful output is written to **stdout**. The default command writes errors
 to stdout; `doorman watch` writes fetch errors and the optional BEL from
@@ -221,6 +242,8 @@ Common error values (the default command writes them to stdout and exits `1`;
 |---|---|
 | `feed: status 403` | Request rejected (usually clock skew or an outdated build). |
 | `feed: status 5xx` | Feed error (for example, `500` or `503`); the client waited two seconds and retried once before printing this. |
+| `format: unknown field {{.Name}}` | `--format` used an unsupported token. |
+| `choose one of --format or --json` | Both output modes were passed. |
 | `feed: bad response` | Response was not valid JSON. |
 | `feed: response too large` | Response exceeded the response limit. |
 | `doorman: invalid signing seed` | The embedded signing seed was malformed. |

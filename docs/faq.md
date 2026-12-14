@@ -54,6 +54,18 @@ count, relative noise score (`0–100`), humanized last activity, timestamp, and
 five-minute peak speaker buckets. It does not serve audio recordings,
 transcripts, or names. See [privacy](privacy.md).
 
+### Can I get a one-line output without `jq`?
+
+Yes:
+
+```sh
+doorman --format '{{.Status}}'
+doorman --format '{{.People}} in, noise {{.Noise}}'
+```
+
+The token set is fixed and documented in [output](output.md#format-output).
+`--format` and `--json` are mutually exclusive.
+
 ### Can I watch it continuously?
 
 Yes:
@@ -190,4 +202,4 @@ output. For a security issue, use a GitHub security advisory; see
 ### Is there a changelog?
 
 Yes: [CHANGELOG.md](../CHANGELOG.md), plus per-release notes such as
-[1.1.1](releases/1.1.1.md).
+[1.2.0](releases/1.2.0.md).

@@ -98,7 +98,7 @@ doorman --version
 doorman
 ```
 
-`doorman --version` prints `doorman 1.1.1`.
+`doorman --version` prints `doorman 1.2.0`.
 
 ## Quickstart
 
@@ -106,6 +106,7 @@ doorman
 doorman                    # current reading with 60 minutes of history
 doorman --history 180      # last 3 hours of five-minute buckets
 doorman --json             # structured output for scripts and automation
+doorman --format '{{.Status}}'  # one-line custom output
 doorman watch              # refresh every 60 seconds until interrupted
 doorman watch --changes-only  # only when occupancy or headcount changes
 doorman --version          # print installed version
@@ -118,6 +119,7 @@ doorman --help             # print flag summary
 |---|---|---|
 | `--history N` | `60` | Minutes of history to request (`5` to `720`). |
 | `--json` | off | Print the reading as a JSON object. |
+| `--format TEMPLATE` | — | Print a one-line template using `{{.Field}}` tokens. |
 | `--version` | — | Print the CLI version and exit `0`. |
 | `-h`, `--help` | — | Print usage information and exit `0`. |
 
@@ -132,11 +134,36 @@ foreground loop, not a daemon, and reuses the same signed request path.
 | `--changes-only` | off | Print only when occupancy or headcount changes. |
 | `--bell` | off | Ring the terminal bell on occupancy or headcount changes. |
 | `--json` | off | Print one compact JSON object per line (NDJSON). |
+| `--format TEMPLATE` | — | Print one templated line per reading. |
 
 `--history`, `--version`, and `--help` also work with `watch`. `--changes-only`
 compares occupancy and headcount; noise and history changes alone do not print.
 Fetch errors print to stderr and the loop continues. Stderr is otherwise empty
 except the optional BEL written by `--bell`.
+
+### Format output
+
+`--format` replaces the human block with one line. The supported tokens are:
+
+| Token | Output |
+|---|---|
+| `{{.Status}}` | `in` or `out` |
+| `{{.People}}` | Estimated headcount |
+| `{{.Noise}}` | Noise score, `0–100` |
+| `{{.LastActivity}}` | Feed's humanized last-activity string |
+| `{{.Updated}}` | Sensor timestamp as local `HH:MM` |
+| `{{.Timestamp}}` | Raw RFC 3339 sensor timestamp |
+| `{{.Window}}` | History label, such as `last hour` |
+| `{{.History}}` | Sparkline or empty-state text |
+
+```sh
+doorman --format '{{.Status}}'
+doorman --format '{{.People}} in, noise {{.Noise}}'
+doorman --format '{{.Status}} {{.Updated}}'
+```
+
+`--format` and `--json` are mutually exclusive. An unknown token exits `1`.
+In watch mode, `--format` prints one line per reading, with no blank separator.
 
 ### Exit codes and output streams
 
@@ -389,8 +416,9 @@ See [source](docs/source.md) for the layout and build instructions.
 
 ### Project and releases
 
-- [Release 1.1.1](docs/releases/1.1.1.md) — current release summary and
+- [Release 1.2.0](docs/releases/1.2.0.md) — current release summary and
   archive checksums.
+- [Release 1.1.1](docs/releases/1.1.1.md) — watch stream fix.
 - [Release 1.1.0](docs/releases/1.1.0.md) — watch mode.
 - [Release 1.0.4](docs/releases/1.0.4.md) — maintenance release.
 - [Release 1.0.3](docs/releases/1.0.3.md) — first public release.
@@ -415,7 +443,7 @@ background. Upgrade through Homebrew (`brew update && brew upgrade doorman`) or
 by rerunning [install.sh](install.sh). The hosted feed is versioned separately
 and remains compatible with `1.x` clients.
 
-Current release: **1.1.1** ([release notes](docs/releases/1.1.1.md) ·
+Current release: **1.2.0** ([release notes](docs/releases/1.2.0.md) ·
 [changelog](CHANGELOG.md)).
 
 ## Author

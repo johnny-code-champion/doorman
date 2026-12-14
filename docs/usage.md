@@ -16,7 +16,8 @@ history window, and how to use the output in scripts and automation.
 |---|---|---|
 | `--history N` | `60` | Minutes of history to request. Accepts `5–720`. |
 | `--json` | off | Print the reading as JSON instead of the human block. |
-| `--version` | — | Print the client version (`doorman 1.1.1`) and exit `0`. |
+| `--format TEMPLATE` | — | Print a one-line template using `{{.Field}}` tokens. |
+| `--version` | — | Print the client version (`doorman 1.2.0`) and exit `0`. |
 | `-h`, `--help` | — | Print the usage block and exit `0`. |
 
 There is no configuration file and no full-screen interactive mode. Unknown
@@ -35,6 +36,7 @@ one-shot reading.
 | `--changes-only` | off | Print only when occupancy or headcount changes. |
 | `--bell` | off | Ring the terminal bell on occupancy or headcount changes. |
 | `--json` | off | Print one compact JSON object per line (NDJSON). |
+| `--format TEMPLATE` | — | Print one templated line per reading. |
 | `--history N` | `60` | Minutes of history to include in each reading. |
 
 The first reading always prints. After that, `--changes-only` suppresses a
@@ -53,6 +55,33 @@ doorman watch
 doorman watch --interval 30s --changes-only
 doorman watch --json | jq -c 'select(.occupancy)'
 ```
+
+## Format output
+
+`--format` replaces the human block with one line. It is a small fixed token
+set, not a general template language:
+
+| Token | Output |
+|---|---|
+| `{{.Status}}` | `in` or `out` |
+| `{{.People}}` | Estimated headcount |
+| `{{.Noise}}` | Noise score, `0–100` |
+| `{{.LastActivity}}` | Feed's humanized last-activity string |
+| `{{.Updated}}` | Sensor timestamp as local `HH:MM` |
+| `{{.Timestamp}}` | Raw RFC 3339 sensor timestamp |
+| `{{.Window}}` | History label, such as `last hour` |
+| `{{.History}}` | Sparkline or empty-state text |
+
+```sh
+doorman --format '{{.Status}}'
+doorman --format '{{.People}} in, noise {{.Noise}}'
+doorman --format '{{.Status}} {{.Updated}}'
+```
+
+`--format` and `--json` are mutually exclusive. Unknown tokens exit `1`
+before the feed request. `--history` affects `{{.Window}}` and `{{.History}}`.
+`doorman watch --format ...` prints one line per reading, with no blank
+separator.
 
 ## The human reading
 
@@ -191,6 +220,9 @@ Quick one-liners for interactive shells:
 
 ```sh
 # Occupancy as a single word
+doorman --format '{{.Status}}'
+
+# Same, with JSON
 doorman --json | jq -r 'if .occupancy then "in" else "out" end'
 
 # People estimate with fallback
@@ -212,7 +244,7 @@ window digests, and offline mock testing, see [shell recipes](recipes.md).
 | Code | Meaning |
 |---|---|
 | `0` | A reading was printed (or `--version` / `--help` ran). |
-| `1` | The request failed, the feed returned a non-200 status, or the response could not be parsed. |
+| `1` | The request failed, the feed returned a non-200 status, the response could not be parsed, or `--format` used an unknown token. |
 
 `doorman watch` is the exception: fetch errors print to **stderr** and the loop
 keeps going until you interrupt it.

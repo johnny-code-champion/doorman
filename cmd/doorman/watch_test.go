@@ -204,3 +204,44 @@ func TestWatchErrorRecovery(t *testing.T) {
 		t.Fatalf("printed %d readings", got)
 	}
 }
+
+func TestParseWatchFormat(t *testing.T) {
+	opts, err := parseWatch([]string{"--format", "{{.Status}} {{.People}}"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !opts.formatSet || opts.format != "{{.Status}} {{.People}}" || opts.json {
+		t.Fatalf("opts = %+v", opts)
+	}
+	if _, err := parseWatch([]string{"--json", "--format", "{{.Status}}"}); err == nil {
+		t.Fatal("json + format accepted")
+	}
+}
+
+func TestWatchFormat(t *testing.T) {
+	f := &fakeFetcher{
+		seq: []fakeResult{
+			{r: reading.Reading{}},
+			{r: reading.Reading{Occupancy: true, People: 2}},
+		},
+		called: make(chan int),
+	}
+	ticks := make(chan time.Time)
+	ctx, cancel := context.WithCancel(context.Background())
+	var out, errOut bytes.Buffer
+	done := make(chan error, 1)
+	go func() {
+		done <- watch(ctx, f, watchOptions{history: 60, changesOnly: true, format: "{{.Status}}/{{.People}}", formatSet: true}, ticks, &out, &errOut)
+	}()
+
+	<-f.called
+	ticks <- time.Now()
+	<-f.called
+	cancel()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if got := out.String(); got != "out/0\nin/2\n" {
+		t.Fatalf("output = %q", got)
+	}
+}

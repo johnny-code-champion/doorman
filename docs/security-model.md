@@ -100,7 +100,7 @@ Integrity is verified before installation:
   supported platform and exits `1` on mismatch before unpacking anything.
 - **Manual download:** compare `shasum -a 256` (macOS) or `sha256sum` (Linux)
   against the table in [installation](installation.md#verify-a-download) and
-  [release notes](releases/1.1.1.md).
+  [release notes](releases/1.2.0.md).
 
 Published checksums are stable for a given archive. If an archive is rebuilt,
 its checksum changes and the published tables are updated with it. The CLI also

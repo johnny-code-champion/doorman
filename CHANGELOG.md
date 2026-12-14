@@ -7,6 +7,19 @@ project uses semantic versioning.
 
 - Nothing yet.
 
+## [1.2.0](https://github.com/johnny-code-champion/doorman/releases/tag/v1.2.0) — 2026-12-14
+
+Adds `--format` for one-line custom output. The default human block and JSON
+schema are unchanged. See the [1.2.0 release notes](docs/releases/1.2.0.md) for
+archive checksums.
+
+### Added
+
+- `--format TEMPLATE` with a fixed token set for status, headcount, noise,
+  activity, timestamps, window, and sparkline.
+- `watch --format` for one templated line per poll.
+- Format validation before the feed request and CLI/docs coverage.
+
 ## [1.1.1](https://github.com/johnny-code-champion/doorman/releases/tag/v1.1.1) — 2026-12-14
 
 A small fix for watch-mode streaming. See the

@@ -6,7 +6,7 @@ which platforms are supported.
 ## Versioning
 
 `doorman` follows semantic versioning (`MAJOR.MINOR.PATCH`). The current release
-is **1.1.1**.
+is **1.2.0**.
 
 | Increment | What it contains |
 |---|---|
@@ -76,8 +76,11 @@ Within `1.x`:
   the optional BEL from `--bell` to stderr. Scripts must branch on exit code,
   not on stderr.
 - `doorman watch` and its flags (`--interval`, `--changes-only`, `--bell`,
-  `--json`, `--history`) are additive within `1.x`; their names and meanings
-  stay stable.
+  `--json`, `--format`, `--history`) are additive within `1.x`; their names and
+  meanings stay stable.
+- `--format` token names (`Status`, `People`, `Noise`, `LastActivity`,
+  `Updated`, `Timestamp`, `Window`, `History`) and their meanings stay stable
+  within `1.x`.
 - Environment variables `DOORMAN_API`, `HTTPS_PROXY`, `HTTP_PROXY`, and
   `NO_PROXY` keep their meaning.
 

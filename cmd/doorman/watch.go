@@ -24,6 +24,8 @@ type watchOptions struct {
 	changesOnly bool
 	bell        bool
 	json        bool
+	format      string
+	formatSet   bool
 	help        bool
 	version     bool
 }
@@ -52,6 +54,16 @@ func parseWatch(args []string) (watchOptions, error) {
 		switch {
 		case a == "--json":
 			opts.json = true
+		case a == "--format":
+			if i+1 >= len(args) {
+				return opts, fmt.Errorf("missing value for --format")
+			}
+			i++
+			opts.format = args[i]
+			opts.formatSet = true
+		case strings.HasPrefix(a, "--format="):
+			opts.format = strings.TrimPrefix(a, "--format=")
+			opts.formatSet = true
 		case a == "--changes-only":
 			opts.changesOnly = true
 		case a == "--bell":
@@ -106,6 +118,9 @@ func parseWatch(args []string) (watchOptions, error) {
 			return opts, fmt.Errorf("unexpected argument: %s", a)
 		}
 	}
+	if opts.json && opts.formatSet {
+		return opts, fmt.Errorf("choose one of --format or --json")
+	}
 	return opts, nil
 }
 
@@ -122,6 +137,12 @@ func runWatchCommand(args []string) int {
 	if opts.version {
 		fmt.Println("doorman " + version)
 		return 0
+	}
+	if opts.formatSet {
+		if _, err := (reading.Reading{}).Format(opts.format, opts.history); err != nil {
+			fmt.Fprintln(os.Stdout, "watch: "+err.Error())
+			return 1
+		}
 	}
 
 	base := os.Getenv("DOORMAN_API")
@@ -155,10 +176,12 @@ func watch(ctx context.Context, f readingFetcher, opts watchOptions, ticks <-cha
 			next := stateOf(r)
 			changed := haveLast && last.changed(next)
 			if first || !opts.changesOnly || changed {
-				if !first && !opts.json {
+				if !first && !opts.json && !opts.formatSet {
 					fmt.Fprintln(out)
 				}
-				writeReading(out, r, opts)
+				if err := writeReading(out, r, opts); err != nil {
+					fmt.Fprintln(errOut, err)
+				}
 				if !first && opts.bell && changed {
 					fmt.Fprint(errOut, "\a")
 				}
@@ -176,25 +199,35 @@ func watch(ctx context.Context, f readingFetcher, opts watchOptions, ticks <-cha
 	}
 }
 
-func writeReading(w io.Writer, r reading.Reading, opts watchOptions) {
+func writeReading(w io.Writer, r reading.Reading, opts watchOptions) error {
 	if opts.json {
 		_, _ = w.Write(r.JSONLine())
 		_, _ = io.WriteString(w, "\n")
-		return
+		return nil
+	}
+	if opts.formatSet {
+		out, err := r.Format(opts.format, opts.history)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintln(w, out)
+		return nil
 	}
 	fmt.Fprintln(w, r.Human(opts.history))
+	return nil
 }
 
 func watchUsage() {
 	fmt.Print(`doorman watch - live office occupancy
 
-usage: doorman watch [--history MINUTES] [--interval DURATION] [--changes-only] [--bell] [--json]
+usage: doorman watch [--history MINUTES] [--interval DURATION] [--changes-only] [--bell] [--json | --format TEMPLATE]
 
   --history N       minutes of history to include (default 60)
   --interval D      poll interval, 5s to 1h (default 60s)
   --changes-only    print only when occupancy or headcount changes
   --bell            ring the terminal bell when occupancy or headcount changes
   --json            print one JSON object per line
+  --format F        print a one-line template using {{.Field}} tokens
   --version         print the version
   -h, --help        print this help
 `)

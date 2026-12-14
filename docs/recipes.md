@@ -41,6 +41,12 @@ alias office-day='doorman --history 480'
 Compact one-line summary for interactive use:
 
 ```sh
+doorman --format '{{.Status}} (~{{.People}}) | noise {{.Noise}}/100 | last {{.LastActivity}} | updated {{.Updated}}'
+```
+
+For custom logic, wrap `--json`:
+
+```sh
 office-line() {
   local reading
   if ! reading=$(doorman --json); then
