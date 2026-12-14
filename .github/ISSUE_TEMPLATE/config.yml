@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation help
+    url: https://github.com/johnny-code-champion/doorman/blob/main/docs/installation.md
+    about: Homebrew, manual install, checksums, upgrades.
+  - name: Troubleshooting
+    url: https://github.com/johnny-code-champion/doorman/blob/main/docs/troubleshooting.md
+    about: DNS, proxies, clock skew, stale readings.
+  - name: FAQ
+    url: https://github.com/johnny-code-champion/doorman/blob/main/docs/faq.md
+    about: Short answers to the usual questions.
