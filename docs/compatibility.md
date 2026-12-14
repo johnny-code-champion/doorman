@@ -6,7 +6,7 @@ which platforms are supported.
 ## Versioning
 
 `doorman` follows semantic versioning (`MAJOR.MINOR.PATCH`). The current release
-is **1.1.0**.
+is **1.1.1**.
 
 | Increment | What it contains |
 |---|---|
@@ -71,9 +71,10 @@ Within `1.x`:
 - Exit codes remain `0` on success (including `--version` and `--help`) and `1`
   on failure for the default command. `doorman watch` keeps running after a
   fetch error until interrupted.
-- Both readings and errors are written to **stdout**, and **stderr** stays
-  empty except the optional BEL from `watch --bell`. Scripts must branch on exit
-  code, not on stderr.
+- The default command writes readings and errors to **stdout**; **stderr**
+  stays empty. `doorman watch` writes readings to stdout and fetch errors plus
+  the optional BEL from `--bell` to stderr. Scripts must branch on exit code,
+  not on stderr.
 - `doorman watch` and its flags (`--interval`, `--changes-only`, `--bell`,
   `--json`, `--history`) are additive within `1.x`; their names and meanings
   stay stable.

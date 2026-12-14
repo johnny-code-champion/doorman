@@ -16,7 +16,7 @@ history window, and how to use the output in scripts and automation.
 |---|---|---|
 | `--history N` | `60` | Minutes of history to request. Accepts `5–720`. |
 | `--json` | off | Print the reading as JSON instead of the human block. |
-| `--version` | — | Print the client version (`doorman 1.1.0`) and exit `0`. |
+| `--version` | — | Print the client version (`doorman 1.1.1`) and exit `0`. |
 | `-h`, `--help` | — | Print the usage block and exit `0`. |
 
 There is no configuration file and no full-screen interactive mode. Unknown
@@ -44,7 +44,7 @@ Noise, history, and `updated` changes alone do not trigger a print.
 `--bell` writes a BEL character to **stderr** when occupancy or headcount
 changes. It does not ring on the first reading or on an unchanged reading.
 
-A failed fetch prints its error to stdout and the loop continues; it does not
+A failed fetch prints its error to stderr and the loop continues; it does not
 exit `1`. Stop the loop with `Ctrl-C`. The interval is validated locally:
 values outside `5s–1h` are rejected.
 

@@ -7,6 +7,16 @@ project uses semantic versioning.
 
 - Nothing yet.
 
+## [1.1.1](https://github.com/johnny-code-champion/doorman/releases/tag/v1.1.1) — 2026-12-14
+
+A small fix for watch-mode streaming. See the
+[1.1.1 release notes](docs/releases/1.1.1.md) for archive checksums.
+
+### Fixed
+
+- `doorman watch` now writes fetch errors to stderr, keeping stdout clean for
+  readings and NDJSON.
+
 ## [1.1.0](https://github.com/johnny-code-champion/doorman/releases/tag/v1.1.0) — 2026-12-14
 
 `doorman watch` is a new foreground polling mode. The default one-shot command,

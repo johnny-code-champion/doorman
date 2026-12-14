@@ -197,8 +197,8 @@ func TestWatchErrorRecovery(t *testing.T) {
 	if err := <-done; err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out.String(), "feed: status 503") {
-		t.Fatalf("error missing:\n%s", out.String())
+	if !strings.Contains(errOut.String(), "feed: status 503") {
+		t.Fatalf("error missing:\n%s", errOut.String())
 	}
 	if got := strings.Count(out.String(), "office:"); got != 1 {
 		t.Fatalf("printed %d readings", got)

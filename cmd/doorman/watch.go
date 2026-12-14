@@ -150,7 +150,7 @@ func watch(ctx context.Context, f readingFetcher, opts watchOptions, ticks <-cha
 	for {
 		r, err := f.Fetch(opts.history)
 		if err != nil {
-			fmt.Fprintln(out, err)
+			fmt.Fprintln(errOut, err)
 		} else {
 			next := stateOf(r)
 			changed := haveLast && last.changed(next)

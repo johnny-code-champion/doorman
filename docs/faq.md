@@ -190,4 +190,4 @@ output. For a security issue, use a GitHub security advisory; see
 ### Is there a changelog?
 
 Yes: [CHANGELOG.md](../CHANGELOG.md), plus per-release notes such as
-[1.1.0](releases/1.1.0.md).
+[1.1.1](releases/1.1.1.md).

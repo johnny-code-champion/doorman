@@ -5,7 +5,7 @@
 # installs the binary to ~/.local/bin. No sudo, no daemon, no config.
 set -eu
 
-VERSION="1.1.0"
+VERSION="1.1.1"
 REPO="johnny-code-champion/doorman"
 
 say() {
@@ -27,10 +27,10 @@ case "$ARCH" in
 esac
 
 case "$OS-$ARCH" in
-  darwin-arm64) SHA="eaf53d35f767b592f61ca8c3c7b84f069f25466c992ad49e0c2e91d0d2ab90be" ;;
-  darwin-amd64) SHA="9499800a7f6bba8acae4d7e90e1daaa6630a9cad9948a66bfee42894ea73760b" ;;
-  linux-amd64)  SHA="184de77aafc1ea1b7ee7defa9c2f7098ba6f32a106fb2568c89fd0a46acd09d7" ;;
-  linux-arm64)  SHA="e472319a206b425b8b05905b62b001a5e82d2f39b5fa798ba95b8dca4e0979f3" ;;
+  darwin-arm64) SHA="763ffadc288b6c3f1bd042001f6fcde17a0e35498a03aabf287c22e70a902439" ;;
+  darwin-amd64) SHA="78b3e99fb3f0d5048ae1a4904327e5a35e0950480fd5052b6718c651c577db78" ;;
+  linux-amd64)  SHA="4111f852aef17fc2aa40147d6ba7f85447b1bd4596d9c94b8e9145f917444eb3" ;;
+  linux-arm64)  SHA="dd3b4c463f5f215074f1cc903ec95455aa17852f0e2c769e7f4bfb4d69ca0ced" ;;
   *) die "unsupported platform: $OS-$ARCH" ;;
 esac
 

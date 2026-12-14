@@ -184,8 +184,8 @@ full RFC 3339 and compare with your clock.
   suppressed.
 - **`--bell`:** write a BEL character to stderr when occupancy or headcount
   changes. The initial reading does not ring.
-- **Errors:** a failed fetch prints its error line and the loop continues; it
-  does not exit `1`.
+- **Errors:** a failed fetch prints its error line to stderr and the loop
+  continues; it does not exit `1`. Stdout stays clean for readings.
 
 ## Stability
 
