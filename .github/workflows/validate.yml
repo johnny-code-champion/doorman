@@ -1,0 +1,72 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+      - run: go test ./internal/reading ./internal/version
+      - run: go vet ./internal/reading ./internal/version
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+      - name: Build and test with the private signing module
+        env:
+          GOPRIVATE: github.com/johnny-code-champion/*
+          GONOSUMDB: github.com/johnny-code-champion/*
+          SIGNING_TOKEN: ${{ secrets.DOORMAN_SIGNING_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${SIGNING_TOKEN}@github.com/".insteadOf "https://github.com/"
+          go build ./...
+          go test ./...
+          go vet ./...
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check relative links
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          bad = []
+          for root, _, files in os.walk("."):
+              if "/.git" in root:
+                  continue
+              for name in files:
+                  if not name.endswith((".md", ".yml", ".yaml")):
+                      continue
+                  path = os.path.join(root, name)
+                  text = open(path, encoding="utf-8").read()
+                  for match in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
+                      link = match.group(1).split("#")[0]
+                      if not link or "://" in link or link.startswith("mailto:"):
+                          continue
+                      target = os.path.normpath(os.path.join(root, link))
+                      if not os.path.exists(target):
+                          bad.append(f"{path} -> {link}")
+
+          for item in bad:
+              print(f"missing: {item}")
+          print(f"checked links; missing: {len(bad)}")
+          sys.exit(1 if bad else 0)
+          PY
