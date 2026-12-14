@@ -6,9 +6,9 @@
 doorman
 ```
 
-That is the whole product. The rest of this page explains what the four lines
-mean, how to ask for a different history window, and how to use the output in
-scripts and automation.
+That is the default command. `doorman watch` is a foreground polling mode; the
+rest of this page explains what the four lines mean, how to ask for a different
+history window, and how to use the output in scripts and automation.
 
 ## Flags
 
@@ -16,12 +16,43 @@ scripts and automation.
 |---|---|---|
 | `--history N` | `60` | Minutes of history to request. Accepts `5–720`. |
 | `--json` | off | Print the reading as JSON instead of the human block. |
-| `--version` | — | Print the client version (`doorman 1.0.4`) and exit `0`. |
+| `--version` | — | Print the client version (`doorman 1.1.0`) and exit `0`. |
 | `-h`, `--help` | — | Print the usage block and exit `0`. |
 
-There are no subcommands, no configuration file, and no interactive mode.
-Unknown flags are ignored; the client stays focused on returning the reading.
-Flag stability rules are in [compatibility](compatibility.md).
+There is no configuration file and no full-screen interactive mode. Unknown
+flags are ignored by the default command. Flag stability rules are in
+[compatibility](compatibility.md).
+
+## Watch mode
+
+`doorman watch` prints an initial reading, then polls until interrupted. It is a
+foreground loop, not a daemon. Each poll uses the same signed request path as a
+one-shot reading.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--interval D` | `60s` | Poll interval. Accepts `5s` to `1h`. |
+| `--changes-only` | off | Print only when occupancy or headcount changes. |
+| `--bell` | off | Ring the terminal bell on occupancy or headcount changes. |
+| `--json` | off | Print one compact JSON object per line (NDJSON). |
+| `--history N` | `60` | Minutes of history to include in each reading. |
+
+The first reading always prints. After that, `--changes-only` suppresses a
+reading unless `occupancy` or `people` differs from the previous success.
+Noise, history, and `updated` changes alone do not trigger a print.
+
+`--bell` writes a BEL character to **stderr** when occupancy or headcount
+changes. It does not ring on the first reading or on an unchanged reading.
+
+A failed fetch prints its error to stdout and the loop continues; it does not
+exit `1`. Stop the loop with `Ctrl-C`. The interval is validated locally:
+values outside `5s–1h` are rejected.
+
+```sh
+doorman watch
+doorman watch --interval 30s --changes-only
+doorman watch --json | jq -c 'select(.occupancy)'
+```
 
 ## The human reading
 
@@ -183,6 +214,9 @@ window digests, and offline mock testing, see [shell recipes](recipes.md).
 | `0` | A reading was printed (or `--version` / `--help` ran). |
 | `1` | The request failed, the feed returned a non-200 status, or the response could not be parsed. |
 
+`doorman watch` is the exception: fetch errors print and the loop keeps going
+until you interrupt it.
+
 Errors are printed to **stdout**, not stderr. This is deliberate: the tool has
 one output stream, and redirecting stdout to a file or pipe preserves the
 failure reason instead of producing an empty file.
@@ -194,8 +228,8 @@ $ echo $?
 1
 ```
 
-Stderr stays empty. Separate success from failure with the exit code, not the
-stream.
+Stderr stays empty except the optional BEL from `watch --bell`. Separate
+success from failure with the exit code, not the stream.
 
 ## Network behavior
 
@@ -228,7 +262,7 @@ for a local mock server example.
 
 ## What it does not do
 
-- No watch mode, no polling loop, no notifications.
+- No background daemon or push notifications. `watch` is a foreground loop.
 - No web dashboard, no mobile app, no Slack integration.
 - No configuration file, no themes, no color.
 - No accounts, no history export, no local database.

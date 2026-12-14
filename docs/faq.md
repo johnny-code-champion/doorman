@@ -54,10 +54,23 @@ count, relative noise score (`0–100`), humanized last activity, timestamp, and
 five-minute peak speaker buckets. It does not serve audio recordings,
 transcripts, or names. See [privacy](privacy.md).
 
+### Can I watch it continuously?
+
+Yes:
+
+```sh
+doorman watch
+doorman watch --interval 30s --changes-only
+```
+
+`doorman watch` polls until interrupted and prints a reading each time. It is a
+foreground loop, not a daemon. See [usage](usage.md#watch-mode).
+
 ### Can I get a notification when someone arrives?
 
-Not from the CLI. Run it when you want to know. Push alerts require a watcher
-and a delivery channel, which is a different product; see
+`doorman watch --bell` rings the terminal bell when occupancy or headcount
+changes; it does not send a desktop or push notification. Push alerts require a
+watcher and a delivery channel, which is a different product; see
 [design notes](design-notes.md).
 
 ### Can I run it in a script or CI?
@@ -177,4 +190,4 @@ output. For a security issue, use a GitHub security advisory; see
 ### Is there a changelog?
 
 Yes: [CHANGELOG.md](../CHANGELOG.md), plus per-release notes such as
-[1.0.4](releases/1.0.4.md).
+[1.1.0](releases/1.1.0.md).

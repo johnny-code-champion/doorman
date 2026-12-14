@@ -27,7 +27,8 @@ read-only from the feed's point of view.
 - No configuration file is required. The documented environment inputs are
   `DOORMAN_API` (feed base URL override) and standard proxy variables
   (`HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY`).
-- Requests are signed. No daemon, no scheduler, no watch mode.
+- Requests are signed. No daemon or scheduler. `doorman watch` is a
+  foreground client-side loop that reuses the same request path.
 - Formats both the four-line human block and `--json` locally from the feed's
   JSON response.
 

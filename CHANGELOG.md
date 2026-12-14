@@ -7,6 +7,19 @@ project uses semantic versioning.
 
 - Nothing yet.
 
+## [1.1.0](https://github.com/johnny-code-champion/doorman/releases/tag/v1.1.0) — 2026-12-14
+
+`doorman watch` is a new foreground polling mode. The default one-shot command,
+JSON schema, and existing flags are unchanged. See the
+[1.1.0 release notes](docs/releases/1.1.0.md) for archive checksums.
+
+### Added
+
+- `doorman watch` with `--interval`, `--changes-only`, `--bell`, and `--json`
+  (one compact JSON object per line).
+- A compact JSON line renderer for streaming watch output.
+- Watch-specific usage, output, compatibility, and FAQ documentation.
+
 ## [1.0.4](https://github.com/johnny-code-champion/doorman/releases/tag/v1.0.4) — 2026-12-14
 
 A maintenance release. The CLI, JSON schema, flags, and exit codes are unchanged.

@@ -13,10 +13,20 @@ import (
 const version = v.V
 
 func main() {
+	os.Exit(run(os.Args[1:]))
+}
+
+func run(args []string) int {
+	if len(args) > 0 && args[0] == "watch" {
+		return runWatchCommand(args[1:])
+	}
+	return runReading(args)
+}
+
+func runReading(args []string) int {
 	history := 60
 	jsonOut := false
 
-	args := os.Args[1:]
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		switch {
@@ -33,10 +43,10 @@ func main() {
 			}
 		case a == "--version":
 			fmt.Println("doorman " + version)
-			return
+			return 0
 		case a == "-h" || a == "--help":
 			usage()
-			return
+			return 0
 		}
 	}
 	if history < 1 {
@@ -55,23 +65,27 @@ func main() {
 	r, err := c.Fetch(history)
 	if err != nil {
 		fmt.Println(err)
-		os.Exit(1)
+		return 1
 	}
 
 	if jsonOut {
 		_, _ = os.Stdout.Write(append(r.JSON(), '\n'))
-		return
+		return 0
 	}
 	fmt.Println(r.Human(history))
+	return 0
 }
 
 func usage() {
 	fmt.Print(`doorman - office occupancy from the terminal
 
 usage: doorman [--history MINUTES] [--json]
+       doorman watch [--history MINUTES] [--interval DURATION] [--changes-only] [--bell] [--json]
 
   --history N   minutes of history to include (default 60)
   --json        print the raw reading as JSON
   --version     print the version
+
+  watch         poll and print readings until interrupted
 `)
 }

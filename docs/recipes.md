@@ -302,8 +302,8 @@ if reading=$(doorman --json --history 15); then
 fi
 ```
 
-Keep scheduled intervals reasonable (15 minutes or longer). `doorman` is meant
-for occasional checks, not tight polling loops.
+Keep scheduled intervals reasonable (15 minutes or longer). For live monitoring,
+use `doorman watch` instead of a tight cron loop.
 
 ## Testing scripts offline with `DOORMAN_API`
 

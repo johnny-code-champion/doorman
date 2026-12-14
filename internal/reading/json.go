@@ -61,6 +61,40 @@ func (r Reading) JSON() []byte {
 	return []byte(b.String())
 }
 
+// JSONLine renders the reading as one compact JSON object for streaming.
+func (r Reading) JSONLine() []byte {
+	var b strings.Builder
+	b.WriteString(`{"occupancy":`)
+	b.WriteString(strconv.FormatBool(r.Occupancy))
+	b.WriteString(`,"people":`)
+	b.WriteString(strconv.Itoa(r.People))
+	b.WriteString(`,"last_activity":`)
+	b.WriteString(q(r.LastActivity))
+	b.WriteString(`,"noise_level":`)
+	b.WriteString(strconv.Itoa(r.NoiseLevel))
+	b.WriteString(`,"updated":`)
+	b.WriteString(q(r.Updated))
+	b.WriteString(`,"history":`)
+	if r.History == nil {
+		b.WriteString("null")
+	} else {
+		b.WriteString("[")
+		for i, s := range r.History {
+			if i > 0 {
+				b.WriteString(",")
+			}
+			b.WriteString(`{"t":`)
+			b.WriteString(q(s.T))
+			b.WriteString(`,"count":`)
+			b.WriteString(strconv.Itoa(s.Count))
+			b.WriteString("}")
+		}
+		b.WriteString("]")
+	}
+	b.WriteString("}")
+	return []byte(b.String())
+}
+
 type jp struct {
 	b []byte
 	i int

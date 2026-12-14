@@ -126,13 +126,17 @@ A small CLI does not need a release train. It needs a clear version you can put
 in a bug report and a pinned SHA-256 checksum you can verify. See
 [release process](release-process.md).
 
+## Watch mode is explicit
+
+`doorman watch` is a foreground loop, not a daemon. It prints each reading with
+the sensor timestamp, uses a visible interval, and stops when you close the
+terminal. That keeps the request cadence and staleness in front of you instead
+of hiding them in a service.
+
 ## What I left out
 
-- **Watch mode and polling.** If you want repeated readings, write a small
-  wrapper with an explicit interval. A built-in loop hides request cadence and
-  makes staleness harder to notice.
-- **Notifications and bots.** The answer is useful when you ask; a Slack bot or
-  push alert at 9 a.m. is a different product.
+- **Background polling and push notifications.** `watch` runs in the foreground;
+  a daemon, Slack bot, or push alert at 9 a.m. is a different product.
 - **Dashboards, GUIs, and widgets.** No web UI, mobile app, browser extension,
   or menu bar widget. Four terminal lines are enough.
 - **Themes, color, and config files.** No styling options or dotfiles to manage.

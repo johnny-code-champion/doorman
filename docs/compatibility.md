@@ -6,7 +6,7 @@ which platforms are supported.
 ## Versioning
 
 `doorman` follows semantic versioning (`MAJOR.MINOR.PATCH`). The current release
-is **1.0.4**.
+is **1.1.0**.
 
 | Increment | What it contains |
 |---|---|
@@ -66,11 +66,17 @@ Within `1.x`:
 - History label rules stay consistent: `last hour` for `5–60` minutes, `last Nh`
   for whole-hour windows above 60 (`120`–`720`), and `last Nm` for other windows
   above 60 (such as `90`).
-- Unknown flags are ignored.
+- Unknown flags are ignored by the default command; `doorman watch` rejects
+  unknown flags.
 - Exit codes remain `0` on success (including `--version` and `--help`) and `1`
-  on failure.
+  on failure for the default command. `doorman watch` keeps running after a
+  fetch error until interrupted.
 - Both readings and errors are written to **stdout**, and **stderr** stays
-  empty. Scripts must branch on exit code, not on stderr.
+  empty except the optional BEL from `watch --bell`. Scripts must branch on exit
+  code, not on stderr.
+- `doorman watch` and its flags (`--interval`, `--changes-only`, `--bell`,
+  `--json`, `--history`) are additive within `1.x`; their names and meanings
+  stay stable.
 - Environment variables `DOORMAN_API`, `HTTPS_PROXY`, `HTTP_PROXY`, and
   `NO_PROXY` keep their meaning.
 

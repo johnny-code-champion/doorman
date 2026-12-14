@@ -40,7 +40,7 @@ Check the install:
 
 ```sh
 which doorman          # /opt/homebrew/bin/doorman on Apple silicon
-doorman --version      # doorman 1.0.4
+doorman --version      # doorman 1.1.0
 doorman                # one reading
 ```
 
@@ -77,33 +77,33 @@ Add that line to `~/.zshrc` (zsh) or `~/.bashrc` (bash) to make it persistent,
 then confirm:
 
 ```sh
-doorman --version      # doorman 1.0.4
+doorman --version      # doorman 1.1.0
 ```
 
 ## Verify a download
 
 Release archives are published on the
 [releases page](https://github.com/johnny-code-champion/doorman/releases). Every
-archive has a SHA-256 digest in the [1.0.4 release notes](releases/1.0.4.md) and
+archive has a SHA-256 digest in the [1.1.0 release notes](releases/1.1.0.md) and
 in the table below.
 
 | Archive | SHA-256 |
 |---|---|
-| `doorman-v1.0.4-darwin-arm64.tar.gz` | `d084f01bf0d046737a7c1bc1a08867673fd6251301c83fba3c77fd1fc4b68d2b` |
-| `doorman-v1.0.4-darwin-amd64.tar.gz` | `61c9a880cd8e00cf38cfd2e5887f042930fb62fb09e8a335f853780ef7980a2c` |
-| `doorman-v1.0.4-linux-amd64.tar.gz` | `4ce31e1ca48abbecdf29646815c17bf7a50e524da715a3a91ff2ef85799e65ec` |
-| `doorman-v1.0.4-linux-arm64.tar.gz` | `ba28bd7e492c1e7b5b634c34468dfd14cf38800dc8a6910a2c4bca304040395f` |
+| `doorman-v1.1.0-darwin-arm64.tar.gz` | `eaf53d35f767b592f61ca8c3c7b84f069f25466c992ad49e0c2e91d0d2ab90be` |
+| `doorman-v1.1.0-darwin-amd64.tar.gz` | `9499800a7f6bba8acae4d7e90e1daaa6630a9cad9948a66bfee42894ea73760b` |
+| `doorman-v1.1.0-linux-amd64.tar.gz` | `184de77aafc1ea1b7ee7defa9c2f7098ba6f32a106fb2568c89fd0a46acd09d7` |
+| `doorman-v1.1.0-linux-arm64.tar.gz` | `e472319a206b425b8b05905b62b001a5e82d2f39b5fa798ba95b8dca4e0979f3` |
 
 On macOS:
 
 ```sh
-shasum -a 256 doorman-v1.0.4-darwin-arm64.tar.gz
+shasum -a 256 doorman-v1.1.0-darwin-arm64.tar.gz
 ```
 
 On Linux:
 
 ```sh
-sha256sum doorman-v1.0.4-linux-amd64.tar.gz
+sha256sum doorman-v1.1.0-linux-amd64.tar.gz
 ```
 
 Compare the output with the table. A mismatch means the download was truncated

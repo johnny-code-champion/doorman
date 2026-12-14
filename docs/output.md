@@ -2,7 +2,8 @@
 
 `doorman` has two output modes: a four-line human block and a JSON object. Both
 describe the same reading. The human block is for reading; the JSON object is
-the stable interface for scripts and automation.
+the stable interface for scripts and automation. `doorman watch` reuses both
+formats in a stream.
 
 ## Human output
 
@@ -170,6 +171,22 @@ full RFC 3339 and compare with your clock.
 }
 ```
 
+## Watch output
+
+`doorman watch` prints an initial reading, then one result per poll:
+
+- **Human mode:** one four-line block per successful reading, with a blank line
+  between blocks.
+- **`--json`:** one compact JSON object per line (NDJSON), with no blank lines.
+  The fields and types are the same as the one-shot JSON object.
+- **`--changes-only`:** after the initial reading, print only when `occupancy`
+  or `people` changes. Noise, history, and `updated` changes alone are
+  suppressed.
+- **`--bell`:** write a BEL character to stderr when occupancy or headcount
+  changes. The initial reading does not ring.
+- **Errors:** a failed fetch prints its error line and the loop continues; it
+  does not exit `1`.
+
 ## Stability
 
 Within `1.x`:
@@ -191,11 +208,13 @@ clients. See [compatibility](compatibility.md) for the complete policy.
 | `1` | Request failed, response exceeded the response limit, response was not valid JSON, redirect was refused, or the feed returned a non-200 status. |
 
 Both successful output and error messages are written to **stdout**. **Stderr**
-is always empty.
+is empty except the optional BEL from `watch --bell`. `doorman watch` keeps
+running after a fetch error; the exit codes above describe the default command.
 
 ## Error strings
 
-Common stdout error values (all exit `1`):
+Common stdout error values (the default command exits `1`; `watch` prints
+them and continues):
 
 | Output | Cause |
 |---|---|

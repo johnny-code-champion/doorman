@@ -236,7 +236,7 @@ number you passed. See [usage](usage.md#history-windows).
 If `install.sh` exits with `doorman: checksum mismatch`:
 
 - A corporate proxy or captive portal may have returned an HTML page instead of
-  the archive. Check with `curl -fsSLI https://github.com/johnny-code-champion/doorman/releases/download/v1.0.4/doorman-v1.0.4-darwin-arm64.tar.gz`
+  the archive. Check with `curl -fsSLI https://github.com/johnny-code-champion/doorman/releases/download/v1.1.0/doorman-v1.1.0-darwin-arm64.tar.gz`
   (substituting your platform archive).
 - A local copy of `install.sh` may be stale. Fetch the current script from
   `main` or verify the archive manually against

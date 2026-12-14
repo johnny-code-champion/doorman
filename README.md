@@ -28,8 +28,8 @@ updated: 14:32
 ```
 
 Contents: [Why it exists](#why-it-exists) · [Install](#install) ·
-[Quickstart](#quickstart) · [The reading](#the-reading) ·
-[JSON and scripting](#json-and-scripting) ·
+[Quickstart](#quickstart) · [Watch mode](#watch-mode) ·
+[The reading](#the-reading) · [JSON and scripting](#json-and-scripting) ·
 [How it works](#how-it-works) · [Privacy](#privacy) ·
 [Requirements](#requirements) · [Documentation](#documentation) ·
 [Versioning](#versioning) · [License](#license)
@@ -98,7 +98,7 @@ doorman --version
 doorman
 ```
 
-`doorman --version` prints `doorman 1.0.4`.
+`doorman --version` prints `doorman 1.1.0`.
 
 ## Quickstart
 
@@ -106,6 +106,8 @@ doorman
 doorman                    # current reading with 60 minutes of history
 doorman --history 180      # last 3 hours of five-minute buckets
 doorman --json             # structured output for scripts and automation
+doorman watch              # refresh every 60 seconds until interrupted
+doorman watch --changes-only  # only when occupancy or headcount changes
 doorman --version          # print installed version
 doorman --help             # print flag summary
 ```
@@ -119,6 +121,23 @@ doorman --help             # print flag summary
 | `--version` | — | Print the CLI version and exit `0`. |
 | `-h`, `--help` | — | Print usage information and exit `0`. |
 
+### Watch mode
+
+`doorman watch` prints an initial reading, then polls until interrupted. It is a
+foreground loop, not a daemon, and reuses the same signed request path.
+
+| Flag | Default | Description |
+|---|---|---|
+| `--interval D` | `60s` | Poll interval (`5s` to `1h`). |
+| `--changes-only` | off | Print only when occupancy or headcount changes. |
+| `--bell` | off | Ring the terminal bell on occupancy or headcount changes. |
+| `--json` | off | Print one compact JSON object per line (NDJSON). |
+
+`--history`, `--version`, and `--help` also work with `watch`. `--changes-only`
+compares occupancy and headcount; noise and history changes alone do not print.
+Fetch errors print to stdout and the loop continues. Stderr stays empty except
+the optional BEL written by `--bell`.
+
 ### Exit codes and output streams
 
 | Exit code | Meaning |
@@ -126,8 +145,11 @@ doorman --help             # print flag summary
 | `0` | Reading printed successfully (or `--version` / `--help` completed). |
 | `1` | Network failure, non-200 HTTP status, or malformed feed response. |
 
-Errors print to **stdout** while **stderr** remains empty. Piping output to a
-file or another command keeps failure messages visible on the single stream.
+Errors print to **stdout** while **stderr** remains empty, except the optional
+BEL from `watch --bell`. Piping output to a file or another command keeps
+failure messages visible on the single stream. `doorman watch` stays running on
+fetch errors; stop it with `Ctrl-C`.
+
 Branch on the exit status in scripts:
 
 ```sh
@@ -368,8 +390,9 @@ See [source](docs/source.md) for the layout and build instructions.
 
 ### Project and releases
 
-- [Release 1.0.4](docs/releases/1.0.4.md) — current release summary and
+- [Release 1.1.0](docs/releases/1.1.0.md) — current release summary and
   archive checksums.
+- [Release 1.0.4](docs/releases/1.0.4.md) — maintenance release.
 - [Release 1.0.3](docs/releases/1.0.3.md) — first public release.
 - [Release process](docs/release-process.md) — single release channel, archive
   layout, checksum chain, and client/feed cadence.
@@ -392,7 +415,7 @@ background. Upgrade through Homebrew (`brew update && brew upgrade doorman`) or
 by rerunning [install.sh](install.sh). The hosted feed is versioned separately
 and remains compatible with `1.x` clients.
 
-Current release: **1.0.4** ([release notes](docs/releases/1.0.4.md) ·
+Current release: **1.1.0** ([release notes](docs/releases/1.1.0.md) ·
 [changelog](CHANGELOG.md)).
 
 ## Author

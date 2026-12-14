@@ -1,6 +1,7 @@
 package reading
 
 import (
+	"bytes"
 	"encoding/json"
 	"reflect"
 	"testing"
@@ -15,6 +16,28 @@ func TestJSONRoundTrip(t *testing.T) {
 	data := want.JSON()
 	if !json.Valid(data) {
 		t.Fatalf("invalid json: %s", data)
+	}
+	var got Reading
+	if err := json.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %+v want %+v", got, want)
+	}
+}
+
+func TestJSONLine(t *testing.T) {
+	want := Reading{
+		Occupancy: true, People: 2, LastActivity: `a"b`, NoiseLevel: 3,
+		Updated: "2026-12-14T00:00:00Z",
+		History: []Sample{{T: "13:00", Count: 1}, {T: "13:05", Count: 0}},
+	}
+	data := want.JSONLine()
+	if !json.Valid(data) {
+		t.Fatalf("invalid json: %s", data)
+	}
+	if bytes.Contains(data, []byte("\n")) {
+		t.Fatalf("line contains newline: %s", data)
 	}
 	var got Reading
 	if err := json.Unmarshal(data, &got); err != nil {

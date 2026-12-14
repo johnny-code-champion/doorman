@@ -37,7 +37,6 @@ These are deliberate omissions, not backlog items:
 - A menu bar widget.
 - A Slack or Teams bot.
 - Push notifications.
-- A watch mode or built-in polling loop.
 - Themes or color output.
 - A configuration file.
 - Accounts, teams, or billing.

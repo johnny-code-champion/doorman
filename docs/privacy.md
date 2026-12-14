@@ -4,7 +4,8 @@
 
 ## What is sent
 
-The reading request is a signed HTTPS request to `api.doorman.run`. It
+A reading request is a signed HTTPS request to `api.doorman.run`.
+`doorman watch` repeats the same request once per interval. Each request
 carries:
 
 - the requested history window (`5–720` minutes),
