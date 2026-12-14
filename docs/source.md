@@ -41,5 +41,6 @@ The parser package can be tested without the private module:
 go test ./internal/reading
 ```
 
-The release binaries are stripped Go builds. See
-[security model](security-model.md) for the signing seed's role.
+The release binaries are garbled and stripped Go builds; see the
+[README](../README.md#why-the-release-is-garbled) for the anti-scraping
+rationale. See [security model](security-model.md) for the signing seed's role.

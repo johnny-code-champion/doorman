@@ -101,6 +101,15 @@ It is a static Go binary with the Go runtime and TLS stack compiled in (about
 runtime or shared library to install or manage. See
 [installation](installation.md).
 
+### Why is the binary garbled?
+
+The feed is small and the client carries a fixed request-signing seed, so a
+plainly readable binary is an easy template for an automated polling client.
+Release builds are garbled and stripped of Go symbol names to make that copying
+less convenient. It is a speed bump, not a security boundary: the seed still
+ships in the binary, and the feed enforces its own limits. See
+[security model](security-model.md).
+
 ### What does `noise: 42/100` mean?
 
 It is a relative loudness score derived from the sensor's RMS level. `0` is a
@@ -163,4 +172,4 @@ output. For a security issue, use a GitHub security advisory; see
 ### Is there a changelog?
 
 Yes: [CHANGELOG.md](../CHANGELOG.md), plus per-release notes such as
-[1.0.3](releases/1.0.3.md).
+[1.0.4](releases/1.0.4.md).

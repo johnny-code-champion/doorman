@@ -71,6 +71,11 @@ The request-signing seed is a build constant, not a user credential. It can be
 extracted from any release binary. There are no user accounts, login sessions,
 or per-user API tokens.
 
+Release binaries are garbled and symbol-stripped. The seed is still extractable;
+the obfuscation only raises the cost of copying the client into an automated
+poller. It is a traffic-filter speed bump, not a secrecy boundary, and the feed's
+own validation and limits do the real work.
+
 ## Feed and sensor isolation
 
 - The feed is single-tenant. It opens the sensor store with a read-only handle
@@ -95,7 +100,7 @@ Integrity is verified before installation:
   supported platform and exits `1` on mismatch before unpacking anything.
 - **Manual download:** compare `shasum -a 256` (macOS) or `sha256sum` (Linux)
   against the table in [installation](installation.md#verify-a-download) and
-  [release notes](releases/1.0.3.md).
+  [release notes](releases/1.0.4.md).
 
 Published checksums are stable for a given archive. If an archive is rebuilt,
 its checksum changes and the published tables are updated with it. The CLI also

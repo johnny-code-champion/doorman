@@ -98,7 +98,7 @@ doorman --version
 doorman
 ```
 
-`doorman --version` prints `doorman 1.0.3`.
+`doorman --version` prints `doorman 1.0.4`.
 
 ## Quickstart
 
@@ -295,6 +295,17 @@ A healthy feed responds with `{"ok":true}`. More architectural detail is in
 [docs/architecture.md](docs/architecture.md) and
 [docs/design-notes.md](docs/design-notes.md).
 
+### Why the release is garbled
+
+The feed is small and single-tenant. A handful of copied clients polling every
+few seconds is enough to be noticeable. The client carries a fixed
+request-signing seed, so a plainly readable binary is an easy template: copy the
+request, replay the signature, poll in a loop. Release builds are therefore
+garbled and stripped of Go symbol names. This is a speed bump for casual bots,
+not a security boundary — the seed still ships in the binary, and the feed
+enforces its own limits. The goal is to keep a small office feed from becoming a
+shared scraping endpoint.
+
 ## Privacy
 
 - **Sent with the reading request:** The requested history window in minutes, a
@@ -357,8 +368,9 @@ See [source](docs/source.md) for the layout and build instructions.
 
 ### Project and releases
 
-- [Release 1.0.3](docs/releases/1.0.3.md) — release summary and archive
-  checksums.
+- [Release 1.0.4](docs/releases/1.0.4.md) — current release summary and
+  archive checksums.
+- [Release 1.0.3](docs/releases/1.0.3.md) — first public release.
 - [Release process](docs/release-process.md) — single release channel, archive
   layout, checksum chain, and client/feed cadence.
 - [Changelog](CHANGELOG.md) — version history.
@@ -380,7 +392,7 @@ background. Upgrade through Homebrew (`brew update && brew upgrade doorman`) or
 by rerunning [install.sh](install.sh). The hosted feed is versioned separately
 and remains compatible with `1.x` clients.
 
-Current release: **1.0.3** ([release notes](docs/releases/1.0.3.md) ·
+Current release: **1.0.4** ([release notes](docs/releases/1.0.4.md) ·
 [changelog](CHANGELOG.md)).
 
 ## License
