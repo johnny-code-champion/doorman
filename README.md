@@ -11,13 +11,17 @@ Built and used by me, Adam Bellevue, for my office in London.
 [![release](https://img.shields.io/github/v/release/johnny-code-champion/doorman?label=release)](https://github.com/johnny-code-champion/doorman/releases)
 [![platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey)](docs/installation.md)
 [![homebrew](https://img.shields.io/badge/homebrew-johnny--code--champion%2Ftap-orange)](https://github.com/johnny-code-champion/homebrew-tap)
+[![validate](https://github.com/johnny-code-champion/doorman/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/johnny-code-champion/doorman/actions/workflows/validate.yml)
 
 `doorman` is a single-command CLI that prints one office-occupancy reading in
 your terminal. A reading reports whether the office is occupied, an estimated
 headcount, the time since the last detected human sound, a relative noise score,
-a recent activity sparkline, and the sensor timestamp.
+a recent activity sparkline, and the sensor timestamp. Readings come from Adam
+Bellevue's office sensor in London via `api.doorman.run`; `doorman` does not
+connect to your own office or sensors. It is not an access-control,
+employment-monitoring, or emergency system.
 
-![doorman output in a terminal](docs/images/terminal.png)
+![Example doorman 1.2.0 output in a terminal](docs/images/terminal.png)
 
 ```console
 $ doorman
@@ -41,7 +45,7 @@ Most office occupancy tools are built around web dashboards and weekly reports.
 every day. It answers a smaller question before I commute or walk over: is
 anyone in the office right now?
 
-A reading prints in about a second: four plain-text lines in a fixed order.
+A reading prints once the feed responds: four plain-text lines in a fixed order.
 Plain output without colors or animations behaves identically in a local
 terminal, over SSH, inside shell scripts, and inside pipelines.
 
@@ -90,6 +94,14 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Published SHA-256 digests, manual verification steps, upgrade notes, and uninstall
 commands are in [docs/installation.md](docs/installation.md).
+
+### Install with an agent
+
+To have a coding agent check the requirements and install it, paste this prompt:
+
+```text
+Set up doorman, Adam Bellevue's terminal occupancy check for his office in London, so I can check whether the office is occupied. Read https://github.com/johnny-code-champion/doorman and check that this machine meets the requirements in the install guide. If it is supported, follow the install guide and install release 1.2.0 from the published release rather than building from source, using Homebrew if available or the shell installer otherwise. Homebrew and the shell installer verify the release archive automatically; only if you download an archive manually, compare its SHA-256 against the published table before installing. Confirm `doorman --version` prints `doorman 1.2.0`, run one reading, and verify `doorman --format '{{.Status}}'` and `doorman --json` separately. If the environment is unsupported, tell me what is missing. Leave the installation and any added tap in place. Ask before changing my shell config for any reason, including PATH, aliases, or snippets, and show the exact edit first. Then ask how I want to use it — a one-off check, a watch loop, an alias, or a tmux/status-bar snippet — and how much history I want (default 60 minutes).
+```
 
 ### Verify the install
 
@@ -208,7 +220,7 @@ updated: 14:32
 $ doorman
 office: empty - nobody in, last activity 47m ago
 noise: 11/100
-last hour: ▁▁▁▁▁▁▁▁▁▁▁▁
+last hour: nobody all hour
 updated: 14:32
 ```
 

@@ -23,6 +23,12 @@ repository.
 The client does not need an account, a token, a VPN, or access to the office
 network. It talks to the hosted feed over the public internet.
 
+Installing with an AI coding agent? The README has an
+[install-with-an-agent prompt](../README.md#install-with-an-agent).
+
+`doorman` prints one reading and exits. `doorman watch` prints an initial reading
+and refreshes in the foreground until you stop it with `Ctrl-C`.
+
 ## Homebrew (recommended)
 
 ```sh
@@ -44,11 +50,14 @@ doorman --version      # doorman 1.2.0
 doorman                # one reading
 ```
 
-Homebrew verifies the archive SHA-256 from the formula. You do not need to
-verify it again, but the checksums are listed below if you want to check them
-yourself.
+Homebrew verifies the downloaded archive SHA-256 from the formula. You do not
+need to verify it again, but the checksums are listed below if you want to
+check the archive yourself. `install.sh` verifies the downloaded archive against
+its pinned SHA-256 before extracting it; for a manual download, compare the
+archive against the table in [Verify a download](#verify-a-download). These
+digests cover the release archive, not the installed binary.
 
-## Manual install
+## Shell installer
 
 The installer is a POSIX shell script (`install.sh`). It detects the OS and
 architecture, downloads the matching release archive with `curl`, verifies its
@@ -107,7 +116,9 @@ sha256sum doorman-v1.2.0-linux-amd64.tar.gz
 ```
 
 Compare the output with the table. A mismatch means the download was truncated
-or altered; download it again before using it.
+or altered; download it again before using it. To install from a manual
+download, unpack the verified archive with `tar -xzf`, make the extracted binary
+executable, and place it on your `PATH` as `doorman`.
 
 Each release archive contains a single executable named for its platform (for
 example, `doorman-darwin-arm64`), packaged without macOS extended attributes or
@@ -169,8 +180,13 @@ migrate.
 - If Homebrew refuses the tap with a trust warning, run
   `brew trust johnny-code-champion/tap` once.
 - `brew test doorman` runs the formula's smoke test (`doorman --version`).
-- The tap contains only the formula. Release archives live on this repository's
-  releases page.
+- The tap contains the formula and a short README. Release archives live on the
+  [doorman repository's releases page](https://github.com/johnny-code-champion/doorman/releases).
+- If `doorman` resolves to an unexpected copy, check `command -v doorman`,
+  `type -a doorman`, and `brew list --versions doorman`. Do not maintain both a
+  manual install and a Homebrew install. After installing, reset shell command
+  lookup with `hash -r` (bash/zsh) or `rehash` (zsh) if an old path is still
+  found; fish does not cache command paths, so no action is needed there.
 
 ## Air-gapped and proxy setups
 

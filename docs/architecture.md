@@ -76,9 +76,11 @@ read-only from the feed's point of view.
 6. The CLI refuses any HTTP redirect, bounds the response, parses the JSON, and
    prints either the four-line block or the JSON object to stdout with exit
    code `0`.
-7. If the feed returns a `5xx`, the CLI waits two seconds and retries once. Any
-   other failure (`4xx`, DNS, TLS, redirect, timeout, or invalid JSON) is final
-   and exits `1` with the error on stdout and stderr empty.
+7. If the feed returns a `5xx`, the CLI waits two seconds and retries once. For
+   the default one-shot command, any other failure (`4xx`, DNS, TLS, redirect,
+   timeout, or invalid JSON) is final and exits `1`, writing the error to
+   stdout while keeping stderr empty. `doorman watch` instead writes fetch
+   errors and the optional BEL from `--bell` to stderr and keeps polling.
 
 ## Request envelope
 
@@ -105,10 +107,12 @@ The client sends these request headers; the application-level pieces are:
 | Invalid signing seed | `doorman: invalid signing seed` | `1` |
 | Redirect (`3xx`) | `feed: unexpected redirect` | `1` |
 
-The client never prints a partial reading, and stderr always stays empty. Either
-a complete reading is printed with exit `0`, or an error line is printed to
-stdout with exit `1`. See [output and JSON](output.md) and
-[troubleshooting](troubleshooting.md) for details.
+The default one-shot command never prints a partial reading, and its stderr
+stays empty: either a complete reading is printed with exit `0`, or an error
+line is printed to stdout with exit `1`. `doorman watch` writes fetch errors and
+the optional BEL from `--bell` to stderr while continuing to poll. See
+[output and JSON](output.md) and [troubleshooting](troubleshooting.md) for
+details.
 
 ## Security model
 

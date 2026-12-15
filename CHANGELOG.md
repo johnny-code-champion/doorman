@@ -5,7 +5,21 @@ project uses semantic versioning.
 
 ## Unreleased
 
-- Nothing yet.
+### Added
+
+- "Install with an agent" prompt in the README.
+- CI status badge in the README.
+- Empty-office output example in the README.
+
+### Changed
+
+- Replaced the terminal preview with a new preview generated from real doorman
+  1.2.0 output.
+- Clarified the office-feed scope, installation steps, `PATH` setup, and
+  checksum notes.
+- Clarified architecture documentation for watch mode and error streams.
+- Gated the secret-dependent build job so it is skipped for pull requests from
+  forks.
 
 ## [1.2.0](https://github.com/johnny-code-champion/doorman/releases/tag/v1.2.0) — 2026-12-14
 
